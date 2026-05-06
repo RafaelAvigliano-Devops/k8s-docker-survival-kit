@@ -4,11 +4,12 @@ Guia prático com comandos essenciais para resolver problemas no dia a dia de De
 
 ---
 
-## 📦 **DOCKER**
+## 📦 Docker
 
-### **1. Gerenciamento de Containers**
+### 1. Gerenciamento de Containers
 
-#### **Listar containers**
+#### Listar containers
+
 ```bash
 # Listar todos os containers (rodando + parados)
 docker ps -a
@@ -23,7 +24,8 @@ docker ps --format "table {{.ID}}\t{{.Names}}"
 docker ps -n 5
 ```
 
-#### **Iniciar/Parar/Remover**
+#### Iniciar/Parar/Remover
+
 ```bash
 # Iniciar container
 docker start <container_id|nome>
@@ -50,7 +52,8 @@ docker rm -f <container_id|nome>
 docker rm -f $(docker ps -aq)
 ```
 
-#### **Inspecionar Containers**
+#### Inspecionar Containers
+
 ```bash
 # Detalhes completos do container
 docker inspect <container_id|nome>
@@ -76,9 +79,10 @@ docker logs -t <container_id|nome>
 
 ---
 
-### **2. Gerenciamento de Imagens**
+### 2. Gerenciamento de Imagens
 
-#### **Listar e Buscar Imagens**
+#### Listar e Buscar Imagens
+
 ```bash
 # Listar imagens locais
 docker images
@@ -97,7 +101,8 @@ docker pull <imagem:tag>
 docker pull <imagem>:<tag1> <imagem>:<tag2>
 ```
 
-#### **Remover Imagens**
+#### Remover Imagens
+
 ```bash
 # Remover imagem específica
 docker rmi <imagem:tag>
@@ -115,7 +120,8 @@ docker image prune -a
 docker rmi $(docker images -q)
 ```
 
-#### **Build e História**
+#### Build e História
+
 ```bash
 # Build de imagem
 docker build -t <nome:tag> .
@@ -141,9 +147,10 @@ docker tag <imagem:tag> <novo_nome:tag>
 
 ---
 
-### **3. Redes**
+### 3. Redes
 
-#### **Gerenciamento de Redes Docker**
+#### Gerenciamento de Redes Docker
+
 ```bash
 # Listar redes
 docker network ls
@@ -167,7 +174,8 @@ docker network rm <rede>
 docker network prune
 ```
 
-#### **Configuração de Rede do Container**
+#### Configuração de Rede do Container
+
 ```bash
 # IP do container
 docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <container>
@@ -181,9 +189,10 @@ docker network ls
 
 ---
 
-### **4. Volumes**
+### 4. Volumes
 
-#### **Gerenciamento de Volumes**
+#### Gerenciamento de Volumes
+
 ```bash
 # Listar volumes
 docker volume ls
@@ -204,7 +213,8 @@ docker volume prune
 docker ps -a --filter volume=<volume_nome>
 ```
 
-#### **Mount de Volumes**
+#### Mount de Volumes
+
 ```bash
 # Rodar container com volume
 docker run -v <volume_nome>:<caminho_container> <imagem>
@@ -221,9 +231,10 @@ docker run -v nome_volume:/caminho/container <imagem>
 
 ---
 
-### **5. Logs e Debugging**
+### 5. Logs e Debugging
 
-#### **Acesso ao Container**
+#### Acesso ao Container
+
 ```bash
 # Executar comando no container rodando
 docker exec <container_id|nome> <comando>
@@ -242,7 +253,8 @@ docker exec -u <usuario> <container_id|nome> <comando>
 docker exec -e "VAR=valor" <container_id|nome> <comando>
 ```
 
-#### **Debug Avançado**
+#### Debug Avançado
+
 ```bash
 # Ver processos do container de fora
 docker top <container_id|nome>
@@ -265,9 +277,10 @@ docker import container_fs.tar nome_container:tag
 
 ---
 
-### **6. Troubleshooting Comum**
+### 6. Troubleshooting Comum
 
-#### **Container não inicia**
+#### Container não inicia
+
 ```bash
 # Ver logs
 docker logs <container_id>
@@ -285,7 +298,8 @@ docker system df
 docker inspect <container_id>
 ```
 
-#### **Problemas de rede**
+#### Problemas de rede
+
 ```bash
 # Testar conectividade do container
 docker exec <container> ping 8.8.8.8
@@ -300,7 +314,8 @@ docker network inspect <rede>
 docker network prune
 ```
 
-#### **Problemas de volumes**
+#### Problemas de volumes
+
 ```bash
 # Ver mounts do container
 docker inspect <container> | grep -A 10 Mounts
@@ -314,11 +329,12 @@ docker volume inspect <volume> | grep Mountpoint
 
 ---
 
-## ☸️ **KUBERNETES**
+## ☸️ Kubernetes
 
-### **1. Básico - Pods, Services, Deployments**
+### 1. Básico - Pods, Services, Deployments
 
-#### **Pods**
+#### Pods
+
 ```bash
 # Listar pods
 kubectl get pods
@@ -363,7 +379,8 @@ kubectl delete pod <pod_nome>
 kubectl delete pod <pod_nome> --grace-period=0 --force
 ```
 
-#### **Deployments**
+#### Deployments
+
 ```bash
 # Listar deployments
 kubectl get deployments
@@ -397,7 +414,8 @@ kubectl rollout pause deployment/<deploy_nome>
 kubectl rollout resume deployment/<deploy_nome>
 ```
 
-#### **Services**
+#### Services
+
 ```bash
 # Listar services
 kubectl get services
@@ -421,7 +439,7 @@ kubectl delete service <service_nome>
 
 ---
 
-### **2. Namespaces**
+### 2. Namespaces
 
 ```bash
 # Listar namespaces
@@ -446,9 +464,10 @@ kubectl config view --minify | grep namespace
 
 ---
 
-### **3. ConfigMaps & Secrets**
+### 3. ConfigMaps & Secrets
 
-#### **ConfigMaps**
+#### ConfigMaps
+
 ```bash
 # Listar configmaps
 kubectl get configmaps
@@ -466,7 +485,8 @@ kubectl get configmap <nome> -o yaml
 kubectl describe configmap <nome>
 ```
 
-#### **Secrets**
+#### Secrets
+
 ```bash
 # Listar secrets
 kubectl get secrets
@@ -490,9 +510,10 @@ kubectl get secret <nome> -o jsonpath="{.data.chave}" | base64 --decode
 
 ---
 
-### **4. Debug & Troubleshooting**
+### 4. Debug & Troubleshooting
 
-#### **Diagnóstico de Pods**
+#### Diagnóstico de Pods
+
 ```bash
 # Pods com problemas
 kubectl get pods --field-selector=status.phase=Failed
@@ -516,7 +537,8 @@ kubectl describe pods
 kubectl describe all
 ```
 
-#### **Acesso e Logs**
+#### Acesso e Logs
+
 ```bash
 # Logs de todos os containers de um pod
 kubectl logs <pod_nome> --all-containers=true
@@ -541,7 +563,8 @@ kubectl port-forward pod/<pod_nome> <porta_local>:<porta_pod>
 kubectl port-forward svc/<service_nome> <porta_local>:<porta_service>
 ```
 
-#### **Nodes**
+#### Nodes
+
 ```bash
 # Status dos nodes
 kubectl get nodes
@@ -570,7 +593,7 @@ kubectl describe node <node_nome> | grep Taint
 
 ---
 
-### **5. Resources & Limits**
+### 5. Resources & Limits
 
 ```bash
 # Ver uso de recursos
@@ -592,7 +615,7 @@ kubectl autoscale deployment <deploy_nome> --cpu-percent=50 --min=2 --max=10
 
 ---
 
-### **6. Context & Config**
+### 6. Context & Config
 
 ```bash
 # Contextos atuais
@@ -619,9 +642,10 @@ kubectl config get-users
 
 ---
 
-### **7. Troubleshooting Comum**
+### 7. Troubleshooting Comum
 
-#### **Pod em CrashLoopBackOff**
+#### Pod em CrashLoopBackOff
+
 ```bash
 # 1. Ver logs (incluindo anteriores)
 kubectl logs <pod_nome> --previous
@@ -642,7 +666,8 @@ kubectl describe node | grep -A 5 "Allocated resources"
 kubectl delete pod <pod_nome>
 ```
 
-#### **Pod Pending (não agenda)**
+#### Pod Pending (não agenda)
+
 ```bash
 # 1. Ver eventos
 kubectl get events --sort-by='.lastTimestamp'
@@ -664,7 +689,8 @@ kubectl get pod <pod_nome> -o jsonpath='{.spec.nodeSelector}'
 kubectl describe nodes | grep -i taint
 ```
 
-#### **Pod ImagePullBackOff**
+#### Pod ImagePullBackOff
+
 ```bash
 # 1. Verificar nome da imagem
 kubectl get pod <pod_nome> -o jsonpath='{.spec.containers[0].image}'
@@ -685,7 +711,8 @@ kubectl create secret docker-registry regcred \
   --docker-password=<pass>
 ```
 
-#### **Erro de rede/Connectivity**
+#### Erro de rede/Connectivity
+
 ```bash
 # 1. Verificar endpoints do service
 kubectl get endpoints <service_nome>
@@ -708,7 +735,7 @@ kubectl logs -n kube-system -l k8s-app=kube-dns
 
 ---
 
-### **8. Comandos Úteis de Limpeza**
+### 8. Comandos Úteis de Limpeza
 
 ```bash
 # Limpar recursos não utilizados
@@ -729,7 +756,7 @@ kubectl replace --force -f arquivo.yaml
 
 ---
 
-### **9. Export/Apply/Edit**
+### 9. Export/Apply/Edit
 
 ```bash
 # Aplicar YAML
@@ -764,7 +791,7 @@ kubectl patch deployment <deploy> -p '{"spec":{"replicas":3}}'
 
 ---
 
-### **10. Comandos Avançados**
+### 10. Comandos Avançados
 
 ```bash
 # Port-forward múltiplas portas
@@ -793,9 +820,10 @@ kubectl exec -it <pod> -- privileged
 
 ---
 
-## 🚀 **COMANDOS MISTOS & WORKFLOWS**
+## 🚀 Comandos Mistos & Workflows
 
-### **Workflow Rápido de Debug**
+### Workflow Rápido de Debug
+
 ```bash
 # 1. Ver status geral
 kubectl get all
@@ -817,7 +845,8 @@ kubectl top nodes
 kubectl top pods
 ```
 
-### **Workflow de Deploy**
+### Workflow de Deploy
+
 ```bash
 # 1. Aplicar configuração
 kubectl apply -f deployment.yaml
@@ -835,7 +864,8 @@ kubectl get svc
 kubectl port-forward svc/<service> 8080:80
 ```
 
-### **Limpeza Rápida**
+### Limpeza Rápida
+
 ```bash
 # Docker
 docker system prune -a --volumes
@@ -852,20 +882,20 @@ kubectl get all -o name | grep -v 'service\|deployment\|pod'
 
 ---
 
-## 📝 **DICAS IMPORTANTES**
+## 📝 Dicas Importantes
 
-1. **Sempre use `--namespace/-n`** em ambientes com múltiplos namespaces
-2. **`--dry-run=client`** antes de aplicar mudanças destrutivas
-3. **`kubectl apply --prune`** limpa recursos não declarados
-4. **Use labels consistentes** para filtros eficientes
-5. **Monitore events** (`kubectl get events`) para entender problemas
-6. **Container logs → Node logs** se container nem inicia
-7. **`kubectl get all`** mostra recursos principais do namespace
-8. **`kubectl api-resources`** lista todos os resources disponíveis
+1. Sempre use `--namespace/-n` em ambientes com múltiplos namespaces
+2. `--dry-run=client` antes de aplicar mudanças destrutivas
+3. `kubectl apply --prune` limpa recursos não declarados
+4. Use labels consistentes para filtros eficientes
+5. Monitore events (`kubectl get events`) para entender problemas
+6. Container logs → Node logs se container nem inicia
+7. `kubectl get all` mostra recursos principais do namespace
+8. `kubectl api-resources` lista todos os resources disponíveis
 
 ---
 
-## 🔧 **FERAMENTAS ÚTEIS**
+## 🔧 Ferramentas Úteis
 
 ```bash
 # Instalar stern (logs múltiplos pods)
@@ -890,7 +920,7 @@ kubens
 
 ---
 
-## 📂 **ESTRUTURA DE ARQUIVOS ÚTIL**
+## 📂 Estrutura de Arquivos Útil
 
 ```
 projeto/
@@ -914,9 +944,10 @@ projeto/
 
 ---
 
-## 🚨 **CHECKLIST DE TROUBLESHOOTING**
+## 🚨 Checklist de Troubleshooting
 
-### **Container/Pod não inicia**
+### Container/Pod não inicia
+
 - [ ] `docker logs` / `kubectl logs`
 - [ ] `docker inspect` / `kubectl describe`
 - [ ] Verificar imagem e registry
@@ -924,21 +955,24 @@ projeto/
 - [ ] Verificar portas em conflito
 - [ ] Checar network policies
 
-### **Performance ruim**
+### Performance ruim
+
 - [ ] `docker stats` / `kubectl top`
 - [ ] Limite de resources definido?
 - [ ] Liveness/readiness probes
 - [ ] Node com recursos suficientes
 - [ ] I/O de disco (volumes)
 
-### **Rede/Connectivity**
+### Rede/Connectivity
+
 - [ ] Service endpoints ativos?
 - [ ] DNS funcionando (`nslookup`)
 - [ ] NetworkPolicy permitindo tráfego?
 - [ ] Ingress configurado corretamente
 - [ ] Portas expostas corretamente
 
-### **Persistência de Dados**
+### Persistência de Dados
+
 - [ ] Volume criado e montado?
 - [ ] Permissões do volume
 - [ ] StorageClass disponível
@@ -947,7 +981,7 @@ projeto/
 
 ---
 
-## 🔗 **LINKS ÚTEIS**
+## 🔗 Links Úteis
 
 - [Docker Docs](https://docs.docker.com/)
 - [Kubernetes Docs](https://kubernetes.io/docs/)
@@ -956,9 +990,7 @@ projeto/
 
 ---
 
-**Última atualização:** Maio 2026  
+**Última atualização:** Maio 2026
 **Versão:** 1.0
 
 > Este guia foi criado para agilizar o troubleshooting diário. Consulte a documentação oficial para detalhes completos de cada comando.
-#   k 8 s - d o c k e r - s u r v i v a l - k i t  
- 
